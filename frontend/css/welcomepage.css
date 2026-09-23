@@ -1,0 +1,572 @@
+html {
+  scrollbar-width: none;
+}
+body {
+  min-height: 100vh;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
+    url("../images/7433.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Navbar */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-bottom: none;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: white;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+/* Hero */
+
+.hero {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: white;
+}
+
+.hero-text {
+  max-width: 550px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+}
+
+.hero-card {
+  border: none;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.hero-card img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.btn-main {
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Authentication */
+
+.auth-form {
+  animation: authDrop 0.3s ease;
+}
+
+@keyframes authDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rooms */
+
+.room-showcase {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.room-slideshow-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  opacity: 1;
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.room-slideshow-image.fade-out {
+  opacity: 0;
+}
+
+.room-image-overlay {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+
+  padding: 8px 14px;
+  border-radius: 20px;
+
+  font-size: 13px;
+
+  backdrop-filter: blur(8px);
+}
+
+.room-information {
+  padding: 20px;
+  color: white;
+}
+
+#roomName,
+#roomDescription,
+#roomPrice,
+#roomType {
+  transition: opacity 0.35s ease;
+}
+
+#roomDescription {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .room-showcase {
+    height: 350px;
+  }
+}
+
+@media (max-width: 576px) {
+  .room-showcase {
+    height: 280px;
+    border-radius: 18px;
+  }
+}
+
+.modal {
+  scrollbar-width: none;
+}
+
+/* =========================
+   LIQUID GLASS AUTH MODAL
+========================= */
+
+#authModal .modal-content {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+
+  border-radius: 28px !important;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  color: white;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+/* Subtle glass highlight */
+
+#authModal .modal-content::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 40%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Header */
+
+#authModal .modal-header {
+  position: relative;
+  z-index: 1;
+}
+
+#authModal .modal-header h4 {
+  color: white;
+}
+
+#authModal .modal-header p {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Body */
+
+#authModal .modal-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Labels */
+
+#authModal .form-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Inputs */
+
+#authModal .form-control {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: white;
+
+  border-radius: 12px;
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#authModal .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#authModal .form-control:focus {
+  background: rgba(255, 255, 255, 0.2);
+
+  border-color: rgba(255, 255, 255, 0.6);
+
+  color: white;
+
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* Login / Signup selector */
+
+#authModal .dropdown > .btn {
+  background: rgba(255, 255, 255, 0.14);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: white;
+
+  border-radius: 12px;
+
+  backdrop-filter: blur(10px);
+}
+
+/* Dropdown menu */
+
+#authModal .dropdown-menu {
+  background: rgba(30, 30, 30, 0.75);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+#authModal .dropdown-item {
+  color: white;
+}
+
+#authModal .dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* Remember me */
+
+#authModal .form-check-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Links */
+
+#authModal a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#authModal a:hover {
+  color: white;
+}
+
+/* Google button */
+
+#authModal .btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.1);
+
+  border-color: rgba(255, 255, 255, 0.3);
+
+  color: white;
+
+  border-radius: 12px;
+
+  backdrop-filter: blur(10px);
+}
+
+#authModal .btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+
+  border-color: rgba(255, 255, 255, 0.45);
+
+  color: white;
+}
+
+/* Divider */
+
+#authModal hr {
+  border-color: rgba(255, 255, 255, 0.25);
+
+  opacity: 1;
+}
+
+/* Terms */
+
+#authModal .text-secondary {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Close button */
+
+#authModal .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+
+  opacity: 0.8;
+}
+
+#authModal .btn-close:hover {
+  opacity: 1;
+}
+
+/* Dark Login / Create Account button */
+
+#authModal .btn-dark {
+  background: rgba(0, 0, 0, 0.65);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 12px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+#authModal .btn-dark:hover {
+  background: rgba(0, 0, 0, 0.8);
+
+  transform: translateY(-1px);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.scroll-reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   LIQUID GLASS ROOM MODAL
+========================= */
+
+#roomTypesModal .modal-content {
+  background: rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+
+  border-radius: 28px !important;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  color: white;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+/* Glass reflection */
+
+#roomTypesModal .modal-content::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 45%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Keep content above reflection */
+
+#roomTypesModal .modal-header,
+#roomTypesModal .modal-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+
+#roomTypesModal .modal-header h4 {
+  color: white;
+}
+
+#roomTypesModal .modal-header p {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Close button */
+
+#roomTypesModal .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.8;
+}
+
+#roomTypesModal .btn-close:hover {
+  opacity: 1;
+}
+
+/* Room Cards */
+
+#roomTypesModal .card {
+  background: rgba(255, 255, 255, 0.1) !important;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+
+  color: white;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Card Hover */
+
+#roomTypesModal .card:hover {
+  transform: translateY(-5px);
+
+  background: rgba(255, 255, 255, 0.16) !important;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Card text */
+
+#roomTypesModal .card h5 {
+  color: white;
+}
+
+#roomTypesModal .card p {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Room price */
+
+#roomTypesModal .card .fw-bold {
+  color: white;
+}
+
+/* Badges */
+
+#roomTypesModal .badge.bg-light {
+  background: rgba(255, 255, 255, 0.15) !important;
+
+  color: white !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Popular badge */
+
+#roomTypesModal .badge.bg-dark {
+  background: rgba(0, 0, 0, 0.45) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Modal scrollbar */
+
+#roomTypesModal .modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}

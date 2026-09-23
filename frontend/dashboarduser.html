@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CondoManage Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/dashboarduser.css" />
+</head>
+
+<body>
+    <!-- =========================
+     MOBILE NAVBAR
+========================= -->
+
+    <nav class="mobile-navbar">
+        <span class="fw-bold fs-5"> CondoManage </span>
+
+        <button class="btn btn-outline-dark" type="button" onclick="toggleSidebar()">
+            ☰
+        </button>
+    </nav>
+
+    <!-- =========================
+     SIDEBAR
+========================= -->
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">CondoManage</div>
+
+        <!-- Navigation -->
+
+        <div class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="setActive(event)">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#quick-booking" class="nav-link" onclick="setActive(event)">
+                        Book a Stay
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#recent-bookings" class="nav-link" onclick="setActive(event)">
+                        Booking History
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#condo-information" class="nav-link" onclick="setActive(event)">
+                        Condo Information
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- User Profile -->
+
+        <div class="user-profile position-relative">
+            <div class="d-flex align-items-center">
+                <img src="https://images.unsplash.com/vector-1742875355318-00d715aec3e8?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D "
+                    alt="User" style="width: 40px; height: 40px;" />
+
+                <div class="flex-grow-1">
+                    <div class="fw-semibold">John Doe</div>
+
+                    <small class="text-secondary"> Transient Occupant </small>
+                </div>
+
+                <!-- Three Dot Button -->
+
+                <button type="button" class="btn btn-sm btn-light profile-menu-btn" id="profileMenuButton">
+                    ⋮
+                </button>
+            </div>
+
+            <!-- Profile Bubble -->
+
+            <div class="profile-menu-bubble" id="profileMenuBubble">
+                <button type="button" id="logout" class="profile-logout-btn" onclick="logout()">
+
+                    Log Out
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =========================
+     MAIN CONTENT
+    ========================= -->
+
+    <main class="main-content">
+        <!-- Header -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <p class="text-secondary mb-1">Welcome back,</p>
+
+                <h1 class="welcome-text mb-0">John Doe</h1>
+            </div>
+
+            <button class="btn btn-dark px-4 py-2" data-bs-toggle="modal" data-bs-target="#bookingModal">+ Book a
+                Stay</button>
+        </div>
+
+        <!-- =========================
+        QUICK BOOKING
+    ========================= -->
+
+        <div id="quick-booking" class="dashboard-card p-4 mb-4">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge text-bg-light border mb-2"> Quick Booking </span>
+
+                    <h3 class="fw-bold">Need a place to stay?</h3>
+
+                    <p class="text-secondary mb-3">
+                        Quickly find and book an available unit in your condominium.
+                    </p>
+
+                    <button type="button" class="btn btn-dark px-4" data-bs-toggle="modal"
+                        data-bs-target="#bookingModal">
+                        + Book a Stay
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================
+        CURRENT STAY
+    ========================= -->
+
+        <div id="condo-information" class="row g-4 mb-4">
+            <!-- Current Property / Room -->
+            <div class="col-lg-7">
+                <div class="dashboard-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-secondary"> CURRENT STAY </small>
+
+                            <h4 class="fw-bold mt-1 mb-1">CondoManage Residences</h4>
+
+                            <p class="text-secondary mb-0">Your currently booked room</p>
+                        </div>
+
+                        <span class="badge bg-success-subtle text-success"> Active </span>
+                    </div>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <small class="text-secondary"> Room </small>
+
+                            <p class="fw-semibold mb-0">Deluxe Suite · Room 402</p>
+                        </div>
+
+                        <div class="col-sm-6 mb-3">
+                            <small class="text-secondary"> Floor </small>
+
+                            <p class="fw-semibold mb-0">4th Floor</p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <small class="text-secondary"> Check-in </small>
+
+                            <p class="fw-semibold mb-0">October 12, 2026</p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <small class="text-secondary"> Check-out </small>
+
+                            <p class="fw-semibold mb-0">October 15, 2026</p>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-outline-dark mt-3" data-bs-toggle="modal"
+                        data-bs-target="#roomDetailsModal">
+                        View Room Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Room -->
+            <div class="col-lg-5">
+                <div class="dashboard-card h-100 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+                        alt="Current room" class="booking-image" />
+
+                    <div class="p-4">
+                        <small class="text-secondary"> CURRENT ROOM </small>
+
+                        <h4 class="fw-bold mt-1">Deluxe Suite</h4>
+
+                        <p class="text-secondary mb-3">Room 402 · 2 Guests</p>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary"> Stay </span>
+
+                            <span class="fw-semibold"> 3 Nights </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary"> Booking Status </span>
+
+                            <span class="text-success fw-semibold"> Confirmed </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================
+         BOOKING HISTORY
+    ========================= -->
+
+        <div id="recent-bookings" class="dashboard-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">Recent Bookings</h4>
+
+                    <p class="text-secondary mb-0">Your recent booking activity</p>
+                </div>
+
+                <button type="button" class="btn btn-link text-decoration-none p-0" data-bs-toggle="modal"
+                    data-bs-target="#bookingHistoryModal">
+                    View All
+                </button>
+            </div>
+
+            <!-- Booking 1 -->
+
+            <div class="d-flex align-items-center border-bottom py-3">
+
+                <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Deluxe Suite</h6>
+
+                    <small class="text-secondary"> Oct 12 – Oct 15, 2026 </small>
+                </div>
+
+                <span class="badge bg-success-subtle text-success status-badge">
+                    Confirmed
+                </span>
+            </div>
+
+            <!-- Booking 2 -->
+
+            <div class="d-flex align-items-center border-bottom py-3">
+
+                <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Standard Room</h6>
+
+                    <small class="text-secondary"> Sep 02 – Sep 04, 2026 </small>
+                </div>
+
+                <span class="badge bg-secondary-subtle text-secondary status-badge">
+                    Completed
+                </span>
+            </div>
+
+            <!-- Booking 3 -->
+
+            <div class="d-flex align-items-center py-3">
+
+                <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-1">Family Suite</h6>
+
+                    <small class="text-secondary"> Aug 15 – Aug 18, 2026 </small>
+                </div>
+
+                <span class="badge bg-secondary-subtle text-danger status-badge">
+                    Cancelled
+                </span>
+            </div>
+        </div>
+    </main>
+    <!-- =========================
+         BOOKING HISTORY MODAL
+    ========================= -->
+
+    <div class="modal fade" id="bookingHistoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <!-- Modal Header -->
+
+                <div class="modal-header px-4 py-3">
+                    <div>
+                        <h4 class="fw-bold mb-1">Booking History</h4>
+
+                        <p class="text-secondary mb-0">
+                            View all your previous and current bookings.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Modal Body -->
+
+                <div class="modal-body px-4">
+                    <!-- Booking 1 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Deluxe Suite</h6>
+
+                                <small class="text-secondary">
+                                    Room 402 · Oct 12 – Oct 15, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-success-subtle text-success">
+                                Confirmed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 2 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Standard Room</h6>
+
+                                <small class="text-secondary">
+                                    Room 215 · Sep 02 – Sep 04, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-secondary">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 3 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Family Suite</h6>
+
+                                <small class="text-secondary">
+                                    Room 510 · Aug 15 – Aug 18, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-danger">
+                                Cancelled
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 4 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Executive Suite</h6>
+
+                                <small class="text-secondary">
+                                    Room 603 · Jul 21 – Jul 24, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-danger">
+                                Cancelled
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 5 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Deluxe Room</h6>
+
+                                <small class="text-secondary">
+                                    Room 318 · Jun 10 – Jun 12, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-secondary">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 6 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Standard Room</h6>
+
+                                <small class="text-secondary">
+                                    Room 204 · May 04 – May 06, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-secondary">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 7 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Family Room</h6>
+
+                                <small class="text-secondary">
+                                    Room 421 · Apr 12 – Apr 15, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-danger">
+                                Cancelled
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 8 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Deluxe Suite</h6>
+
+                                <small class="text-secondary">
+                                    Room 305 · Mar 18 – Mar 21, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-secondary">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 9 -->
+
+                    <div class="booking-history-item border rounded-3 p-3 mb-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Standard Room</h6>
+
+                                <small class="text-secondary">
+                                    Room 118 · Feb 05 – Feb 07, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-secondary">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Booking 10 -->
+
+                    <div class="booking-history-item border rounded-3 p-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Executive Suite</h6>
+
+                                <small class="text-secondary">
+                                    Room 707 · Jan 10 – Jan 13, 2026
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary-subtle text-danger">
+                                Cancelled
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Footer -->
+
+                <div class="modal-footer border-0 px-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- =========================
+         ROOM DETAILS MODAL
+    ========================= -->
+
+    <div class="modal fade" id="roomDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <!-- Header -->
+
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <span class="badge bg-success-subtle text-success mb-2">
+                            Currently Booked
+                        </span>
+
+                        <h4 class="fw-bold mb-1">Deluxe Suite · Room 402</h4>
+
+                        <p class="text-secondary mb-0">CondoManage Residences</p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+
+                <div class="modal-body px-4 pb-4">
+                    <!-- Room Image -->
+
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80"
+                        alt="Deluxe Suite" class="w-100 rounded-4 mb-4" style="height: 280px; object-fit: cover" />
+
+                    <!-- Booking Information -->
+
+                    <h5 class="fw-bold mb-3">Booking Information</h5>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="bg-light rounded-3 p-3">
+                                <small class="text-secondary"> Check-in </small>
+
+                                <div class="fw-semibold mt-1">October 12, 2026</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="bg-light rounded-3 p-3">
+                                <small class="text-secondary"> Check-out </small>
+
+                                <div class="fw-semibold mt-1">October 15, 2026</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="bg-light rounded-3 p-3">
+                                <small class="text-secondary"> Duration </small>
+
+                                <div class="fw-semibold mt-1">3 Nights</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="bg-light rounded-3 p-3">
+                                <small class="text-secondary"> Guests </small>
+
+                                <div class="fw-semibold mt-1">2 Guests</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Information -->
+
+                    <h5 class="fw-bold mb-3">Room Information</h5>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <span class="text-secondary"> Room Type: </span>
+
+                                <strong> Deluxe Suite </strong>
+                            </p>
+
+                            <p class="mb-2">
+                                <span class="text-secondary"> Floor: </span>
+
+                                <strong> 4th Floor </strong>
+                            </p>
+
+                            <p class="mb-2">
+                                <span class="text-secondary"> Room Size: </span>
+
+                                <strong> 42 m² </strong>
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <span class="text-secondary"> Bed: </span>
+
+                                <strong> King Bed </strong>
+                            </p>
+
+                            <p class="mb-2">
+                                <span class="text-secondary"> Capacity: </span>
+
+                                <strong> 2 Guests </strong>
+                            </p>
+
+                            <p class="mb-2">
+                                <span class="text-secondary"> Status: </span>
+
+                                <strong class="text-success"> Confirmed </strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Amenities -->
+
+                    <h5 class="fw-bold mb-3">Amenities</h5>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge text-bg-light border p-2">
+                            Free Wi-Fi
+                        </span>
+
+                        <span class="badge text-bg-light border p-2">
+                            Air Conditioning
+                        </span>
+
+                        <span class="badge text-bg-light border p-2"> 📺 Smart TV </span>
+
+                        <span class="badge text-bg-light border p-2">
+                            Private Bathroom
+                        </span>
+
+                        <span class="badge text-bg-light border p-2">
+                            Refrigerator
+                        </span>
+
+                        <span class="badge text-bg-light border p-2">
+                            Coffee Maker
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         BOOKING MODAL - STEP 1 - STAY DETAILS
+    ========================= -->
+
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <!-- Header -->
+
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <span class="text-primary fw-semibold small"> BOOKING </span>
+
+                        <h4 class="fw-bold mb-1">Choose your stay</h4>
+
+                        <p class="text-secondary mb-0">
+                            Select a date and an available time slot.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Step Indicator -->
+
+                <div class="px-4 pt-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            1
+                        </div>
+
+                        <span class="fw-semibold"> Date & Time </span>
+
+                        <div class="flex-grow-1 border-top mx-2"></div>
+
+                        <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            2
+                        </div>
+
+                        <span class="text-secondary"> Details </span>
+
+                        <div class="flex-grow-1 border-top mx-2"></div>
+
+                        <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            3
+                        </div>
+
+                        <span class="text-secondary"> Confirm </span>
+                    </div>
+                </div>
+
+                <!-- Body -->
+
+                <div class="modal-body px-4 py-4">
+                    <div class="row g-4">
+                        <!-- Date -->
+
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold"> Select Date </label>
+
+                            <input type="date" class="form-control form-control-lg" value="2026-10-20" />
+
+                            <small class="text-secondary d-block mt-2">
+                                Choose the date you want to book.
+                            </small>
+                        </div>
+
+                        <!-- Guests -->
+
+                        <div class="col-md-7">
+                            <label class="form-label fw-semibold"> Number of Guests </label>
+
+                            <select class="form-select form-select-lg">
+                                <option>1 Guest</option>
+                                <option selected>2 Guests</option>
+                                <option>3 Guests</option>
+                                <option>4 Guests</option>
+                                <option>5 Guests</option>
+                            </select>
+                        </div>
+
+                        <!-- Available Slots -->
+
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <label class="form-label fw-semibold mb-0">
+                                        Available Slots
+                                    </label>
+
+                                    <small class="text-secondary d-block">
+                                        Select your preferred schedule.
+                                    </small>
+                                </div>
+
+                                <span class="badge bg-success-subtle text-success">
+                                    6 slots available
+                                </span>
+                            </div>
+
+                            <div class="row g-2">
+                                <!-- Slot -->
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" name="bookingTime" id="time1"
+                                        autocomplete="off" />
+
+                                    <label class="btn btn-outline-dark w-100 py-3" for="time1">
+                                        <strong>9:00 AM</strong>
+
+                                        <small class="d-block text-secondary"> Available </small>
+                                    </label>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" name="bookingTime" id="time2"
+                                        autocomplete="off" />
+
+                                    <label class="btn btn-outline-dark w-100 py-3" for="time2">
+                                        <strong>10:30 AM</strong>
+
+                                        <small class="d-block text-secondary"> Available </small>
+                                    </label>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" name="bookingTime" id="time3"
+                                        autocomplete="off" />
+
+                                    <label class="btn btn-outline-dark w-100 py-3" for="time3">
+                                        <strong>1:00 PM</strong>
+
+                                        <small class="d-block text-secondary"> Available </small>
+                                    </label>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" name="bookingTime" id="time4"
+                                        autocomplete="off" />
+
+                                    <label class="btn btn-outline-dark w-100 py-3" for="time4">
+                                        <strong>2:30 PM</strong>
+
+                                        <small class="d-block text-secondary"> Available </small>
+                                    </label>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" name="bookingTime" id="time5"
+                                        autocomplete="off" />
+
+                                    <label class="btn btn-outline-dark w-100 py-3" for="time5">
+                                        <strong>4:00 PM</strong>
+
+                                        <small class="d-block text-secondary"> Available </small>
+                                    </label>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" name="bookingTime" id="time6"
+                                        autocomplete="off" />
+
+                                    <label class="btn btn-outline-dark w-100 py-3" for="time6">
+                                        <strong>5:30 PM</strong>
+
+                                        <small class="d-block text-secondary"> Available </small>
+                                    </label>
+                                </div>
+
+                                <!-- Unavailable -->
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" disabled />
+
+                                    <button type="button" class="btn btn-outline-secondary w-100 py-3" disabled>
+                                        <strong>7:00 PM</strong>
+
+                                        <small class="d-block"> Fully Booked </small>
+                                    </button>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <input type="radio" class="btn-check" disabled />
+
+                                    <button type="button" class="btn btn-outline-secondary w-100 py-3" disabled>
+                                        <strong>8:30 PM</strong>
+
+                                        <small class="d-block"> Fully Booked </small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Summary -->
+
+                        <div class="col-12">
+                            <div class="bg-light rounded-3 p-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-secondary"> Selected date </span>
+
+                                    <strong> October 20, 2026 </strong>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-2">
+                                    <span class="text-secondary"> Guests </span>
+
+                                    <strong> 2 Guests </strong>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-2">
+                                    <span class="text-secondary"> Availability </span>
+
+                                    <span class="text-success fw-semibold"> Available </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal" data-bs-toggle="modal"
+                        data-bs-target="#roomSelectionModal">
+                        Continue →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- =========================
+         BOOKING MODAL - STEP 2 - SELECT ROOM
+    ========================= -->
+
+    <div class="modal fade" id="roomSelectionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <!-- Header -->
+
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <span class="text-primary fw-semibold small"> STEP 2 OF 4 </span>
+
+                        <h4 class="fw-bold mb-1">Choose your room</h4>
+
+                        <p class="text-secondary mb-0">
+                            Select a room that fits your stay.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Progress -->
+
+                <div class="px-4 pt-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            ✓
+                        </div>
+
+                        <div class="flex-grow-1 border-top border-success"></div>
+
+                        <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            2
+                        </div>
+
+                        <div class="flex-grow-1 border-top"></div>
+
+                        <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            3
+                        </div>
+
+                        <div class="flex-grow-1 border-top"></div>
+
+                        <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            4
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Body -->
+
+                <div class="modal-body px-4 py-4">
+                    <!-- Room 1 -->
+
+                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80"
+                                    class="img-fluid rounded-3" style="height: 160px; width: 100%; object-fit: cover"
+                                    alt="Standard Room" />
+                            </div>
+
+                            <div class="col-md-5">
+                                <span class="badge text-bg-light border mb-2">
+                                    Standard
+                                </span>
+
+                                <span class="badge text-bg-success border mb-2">
+                                    Budget-Friendly
+                                </span>
+
+                                <h5 class="fw-bold">Standard Room</h5>
+
+                                <p class="text-secondary small">
+                                    Comfortable room for short stays and individual travelers.
+                                </p>
+
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge text-bg-light border">
+                                        2 Guests
+                                    </span>
+
+                                    <span class="badge text-bg-light border"> Wi-Fi </span>
+
+                                    <span class="badge text-bg-light border"> Air Conditioning </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 text-md-end">
+                                <small class="text-secondary"> Starting from </small>
+
+                                <h5 class="fw-bold">₱2,500</h5>
+
+                                <small class="text-secondary"> / night </small>
+
+                                <button class="btn btn-outline-dark w-100 mt-3">
+                                    Select Room
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room 2 -->
+
+                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
+                                    class="img-fluid rounded-3" style="height: 160px; width: 100%; object-fit: cover"
+                                    alt="Deluxe Room" />
+                            </div>
+
+                            <div class="col-md-5">
+                                <span class="badge text-bg-light mb-2"> Deluxe </span>
+                                <span class="badge text-bg-primary mb-2"> Popular </span>
+
+                                <h5 class="fw-bold">Deluxe Room</h5>
+
+                                <p class="text-secondary small">
+                                    A spacious room with upgraded amenities and a comfortable
+                                    layout.
+                                </p>
+
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge text-bg-light border">
+                                        2 Guests
+                                    </span>
+
+                                    <span class="badge text-bg-light border">
+                                        Smart TV
+                                    </span>
+
+                                    <span class="badge text-bg-light border"> Air Conditioning </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 text-md-end">
+                                <small class="text-secondary"> Starting from </small>
+
+                                <h5 class="fw-bold">₱3,500</h5>
+
+                                <small class="text-secondary"> / night </small>
+
+                                <button class="btn btn-dark w-100 mt-3">Select Room</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room 3 -->
+
+                    <div class="border rounded-4 p-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80"
+                                    class="img-fluid rounded-3" style="height: 160px; width: 100%; object-fit: cover"
+                                    alt="Family Suite" />
+                            </div>
+
+                            <div class="col-md-5">
+                                <span class="badge text-bg-light border mb-2"> Family </span>
+                                <span class="badge text-bg-info border mb-2"> Groups </span>
+                                <p class="text-secondary small">
+                                    Larger accommodation designed for families and groups.
+                                </p>
+                                <h5 class="fw-bold">Family Suite</h5>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge text-bg-light border">
+                                        6 Guests
+                                    </span>
+
+                                    <span class="badge text-bg-light border">
+                                        Multiple Beds
+                                    </span>
+
+                                    <span class="badge text-bg-light border"> Wi-Fi </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 text-md-end">
+                                <small class="text-secondary"> Starting from </small>
+
+                                <h5 class="fw-bold">₱6,000</h5>
+
+                                <small class="text-secondary"> / night </small>
+
+                                <button class="btn btn-outline-dark w-100 mt-3">
+                                    Select Room
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room 4 -->
+
+                    <div class="border rounded-4 p-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80"
+                                    class="img-fluid rounded-3" style="height: 160px; width: 100%; object-fit: cover"
+                                    alt="Deluxe Suite" />
+                            </div>
+
+                            <div class="col-md-5">
+                                <span class="badge text-bg-light border mb-2"> Suite </span>
+                                <span class="badge text-bg-warning border mb-2"> Elegant </span>
+                                <p class="text-secondary small">
+                                    A spacious and elegantly designed suite offering premium comfort.
+                                </p>
+                                <h5 class="fw-bold">Deluxe Suite</h5>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge text-bg-light border">
+                                        6 Guests
+                                    </span>
+
+                                    <span class="badge text-bg-light border">
+                                        Multiple Beds
+                                    </span>
+
+                                    <span class="badge text-bg-light border"> Wi-Fi </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 text-md-end">
+                                <small class="text-secondary"> Starting from </small>
+
+                                <h5 class="fw-bold">₱5,500</h5>
+
+                                <small class="text-secondary"> / night </small>
+
+                                <button class="btn btn-outline-dark w-100 mt-3">
+                                    Select Room
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Footer -->
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#bookingModal">
+                        Back
+                    </button>
+
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal" data-bs-toggle="modal"
+                        data-bs-target="#guestDetailsModal">
+                        Continue →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         BOOKING MODAL - STEP 3 - GUEST DETAILS
+    ========================= -->
+
+    <div class="modal fade" id="guestDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <span class="text-primary fw-semibold small"> STEP 3 OF 4 </span>
+
+                        <h4 class="fw-bold mb-1">Guest details</h4>
+
+                        <p class="text-secondary mb-0">
+                            Tell us a little more about your stay.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Progress -->
+
+                <div class="px-4 pt-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            ✓
+                        </div>
+
+                        <div class="flex-grow-1 border-top border-success"></div>
+
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            ✓
+                        </div>
+
+                        <div class="flex-grow-1 border-top border-success"></div>
+
+                        <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            3
+                        </div>
+
+                        <div class="flex-grow-1 border-top"></div>
+
+                        <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            4
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-body px-4 py-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"> First Name </label>
+
+                            <input type="text" class="form-control form-control-lg" value="John" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"> Last Name </label>
+
+                            <input type="text" class="form-control form-control-lg" value="Doe" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"> Email Address </label>
+
+                            <input type="email" class="form-control form-control-lg" value="johndoe@gmail.com" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"> Contact Number </label>
+
+                            <input type="tel" class="form-control form-control-lg" placeholder="+63 123 456 7890" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">
+                                Special Requests
+                                <span class="text-secondary fw-normal"> (Optional) </span>
+                            </label>
+
+                            <textarea class="form-control" rows="4"
+                                placeholder="Let us know if you have any special requests..."></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="bookingAgreement" />
+
+                                <label class="form-check-label text-secondary" for="bookingAgreement">
+                                    I agree to provide accurate information for this booking.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#roomSelectionModal">
+                        ← Back
+                    </button>
+
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal" data-bs-toggle="modal"
+                        data-bs-target="#bookingConfirmationModal">
+                        Continue →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         BOOKING MODAL - STEP 4 - CONFIRM BOOKING
+    ========================= -->
+
+    <div class="modal fade" id="bookingConfirmationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <span class="text-primary fw-semibold small"> STEP 4 OF 4 </span>
+
+                        <h4 class="fw-bold mb-1">Confirm your booking</h4>
+
+                        <p class="text-secondary mb-0">
+                            Review your information before confirming.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Progress -->
+
+                <div class="px-4 pt-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            ✓
+                        </div>
+
+                        <div class="flex-grow-1 border-top border-success"></div>
+
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            ✓
+                        </div>
+
+                        <div class="flex-grow-1 border-top border-success"></div>
+
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            ✓
+                        </div>
+
+                        <div class="flex-grow-1 border-top border-success"></div>
+
+                        <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px">
+                            4
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-body px-4 py-4">
+                    <!-- Success-style Header -->
+
+                    <div class="text-center mb-4">
+                        <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 64px; height: 64px; font-size: 28px">
+                            ✓
+                        </div>
+
+                        <h4 class="fw-bold">Almost there!</h4>
+
+                        <p class="text-secondary mb-0">
+                            Review your booking details below.
+                        </p>
+                    </div>
+
+                    <!-- Booking Summary -->
+
+                    <div class="bg-light rounded-4 p-4">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary"> Property Name </span>
+
+                            <strong> CondoManage Residences </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary"> Name of Booker </span>
+
+                            <strong> John Doe </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary"> Room </span>
+
+                            <strong> Deluxe Room </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary"> Date </span>
+
+                            <strong> October 20, 2026 </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary"> Time </span>
+
+                            <strong> 1:00 PM </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary"> Guests </span>
+
+                            <strong> 2 Guests </strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-semibold"> Estimated Total </span>
+
+                            <span class="fw-bold fs-5"> ₱3,500 </span>
+                        </div>
+                    </div>
+
+                    <!-- Notice -->
+
+                    <div class="alert alert-info border-0 mt-3 mb-0">
+                        <strong>Booking notice</strong>
+
+                        <div class="small mt-1">
+                            Your reservation will be reviewed and confirmed by the property
+                            after submission.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#guestDetailsModal">
+                        ← Back
+                    </button>
+
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal" data-bs-toggle="modal"
+                        data-bs-target="#paymentModal">
+                        Confirm Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         BOOKING MODAL - STEP 5 - PAYMENT DETAILS
+    ========================= -->
+
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <!-- Header -->
+
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <span class="text-primary fw-semibold small"> PAYMENT </span>
+
+                        <h4 class="fw-bold mb-1">Complete your payment</h4>
+
+                        <p class="text-secondary mb-0">
+                            Securely pay for your reservation.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+
+                <div class="modal-body px-4 py-4">
+                    <div class="row g-4">
+                        <!-- Payment Form -->
+
+                        <div class="col-lg-7">
+                            <div class="border rounded-4 p-4">
+                                <h5 class="fw-bold mb-3">Payment method</h5>
+
+                                <!-- Stripe-style card option -->
+
+                                <div class="border rounded-3 p-3 mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod"
+                                                id="cardPayment" checked />
+
+                                            <label class="form-check-label fw-semibold" for="cardPayment">
+                                                Card
+                                            </label>
+                                        </div>
+
+                                        <div class="d-flex gap-1">
+                                            <span class="badge text-bg-light border"> VISA </span>
+
+                                            <span class="badge text-bg-light border"> MC </span>
+
+                                            <span class="badge text-bg-light border"> AMEX </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Card Number -->
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">
+                                            Card number
+                                        </label>
+
+                                        <div class="input-group">
+
+                                            <input type="text" class="form-control" placeholder="1234 1234 1234 1234" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Expiry + CVC -->
+
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold">
+                                                Expiration date
+                                            </label>
+
+                                            <input type="text" class="form-control" placeholder="MM / YY" />
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold"> CVC </label>
+
+                                            <input type="text" class="form-control" placeholder="123" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Cardholder -->
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">
+                                        Cardholder name
+                                    </label>
+
+                                    <input type="text" class="form-control" placeholder="Name on card" />
+                                </div>
+
+                                <!-- Country -->
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">
+                                        Country or region
+                                    </label>
+
+                                    <select class="form-select">
+                                        <option selected>Philippines</option>
+
+                                        <option>United States</option>
+
+                                        <option>Singapore</option>
+
+                                        <option>Japan</option>
+                                    </select>
+                                </div>
+
+                                <!-- Billing Email -->
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold"> Email </label>
+
+                                    <input type="email" class="form-control" value="johndoe@gmail.com" />
+                                </div>
+
+                                <!-- Save Card -->
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="saveCard" />
+
+                                    <label class="form-check-label text-secondary" for="saveCard">
+                                        Save payment information for future bookings
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+
+                        <div class="col-lg-5">
+                            <div class="bg-light rounded-4 p-4">
+                                <h5 class="fw-bold mb-4">Booking Summary</h5>
+
+                                <div class="mb-3">
+                                    <small class="text-secondary"> Property </small>
+
+                                    <div class="fw-semibold">CondoManage Residences</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-secondary"> Room </small>
+
+                                    <div class="fw-semibold">Deluxe Room</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-secondary"> Date </small>
+
+                                    <div class="fw-semibold">October 20, 2026</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-secondary"> Guests </small>
+
+                                    <div class="fw-semibold">2 Guests</div>
+                                </div>
+
+                                <hr />
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary"> Room </span>
+
+                                    <span> ₱3,500 </span>
+                                </div>
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary"> Service fee </span>
+
+                                    <span> ₱175 </span>
+                                </div>
+
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="text-secondary"> Taxes </span>
+
+                                    <span> ₱420 </span>
+                                </div>
+
+                                <hr />
+
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-bold"> Total </span>
+
+                                    <span class="fw-bold fs-4"> ₱4,095 </span>
+                                </div>
+                            </div>
+
+                            <!-- Security Notice -->
+
+                            <div class="d-flex gap-2 mt-3 text-secondary small">
+
+                                <span>
+                                    Your payment information is securely processed and
+                                    protected.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#abortBookingModal">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                        data-bs-toggle="modal" data-bs-target="#bookingConfirmationModal">
+                        ← Back
+                    </button>
+
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal" data-bs-toggle="modal"
+                        data-bs-target="#thankYouModal">
+                        Pay ₱4,095
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         ABORT BOOKING MODAL
+    ========================= -->
+
+    <div class="modal fade" id="abortBookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-body text-center p-4">
+                    <!-- Warning Icon -->
+
+                    <div class="bg-warning-subtle text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 70px; height: 70px; font-size: 30px">
+                        !
+                    </div>
+
+                    <!-- Title -->
+
+                    <h4 class="fw-bold mb-2">Abort Booking?</h4>
+
+                    <!-- Description -->
+
+                    <p class="text-secondary mb-4">
+                        Are you sure you want to abort this booking?
+
+                        <br />
+
+                        All of your current progress will be lost.
+                    </p>
+
+                    <!-- Actions -->
+
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal"
+                            data-bs-toggle="modal" data-bs-target="#paymentModal">
+                            Continue Booking
+                        </button>
+
+                        <button type="button" class="btn btn-danger w-100" data-bs-dismiss="modal">
+                            Abort Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         BOOKING SUCCESS MODAL
+    ========================= -->
+
+    <div class="modal fade" id="thankYouModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-body text-center px-4 py-5">
+                    <!-- Success Icon -->
+
+                    <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                        style="width: 80px; height: 80px; font-size: 36px">
+                        ✓
+                    </div>
+
+                    <!-- Message -->
+
+                    <h3 class="fw-bold mb-2">Thank You!</h3>
+
+                    <p class="text-secondary mb-4">
+                        Your booking has been successfully submitted.
+                    </p>
+
+                    <!-- Booking Reference -->
+
+                    <div class="bg-light rounded-4 p-3 mb-4">
+                        <small class="text-secondary d-block"> Booking Reference </small>
+
+                        <strong class="fs-5"> CMD-2026-10482 </strong>
+                    </div>
+
+                    <!-- Booking Summary -->
+
+                    <div class="text-start border rounded-4 p-3 mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary"> Room </span>
+
+                            <strong> Deluxe Room </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary"> Date </span>
+
+                            <strong> Oct 20, 2026 </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary"> Guests </span>
+
+                            <strong> 2 Guests </strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-semibold"> Amount Paid </span>
+
+                            <strong> ₱4,095 </strong>
+                        </div>
+                    </div>
+
+                    <!-- Notice -->
+
+                    <p class="small text-secondary mb-4">
+                        A confirmation has been sent to your registered email address. You
+                        can view this booking anytime from your booking history.
+                    </p>
+
+                    <!-- Button -->
+
+                    <button type="button" class="btn btn-dark w-100" data-bs-dismiss="modal">
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

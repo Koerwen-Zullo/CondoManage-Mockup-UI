@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CondoManage</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/welcomepage.css">
+</head>
+
+<body>
+
+    <!-- Leave header empty for now -->
+    <header></header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container py-2">
+
+            <a class="navbar-brand brand fs-4" href="#">
+                CondoManage
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="d-flex gap-2 mt-3 mt-lg-0">
+
+                <button type="button" class="btn btn-outline-light btn-main" data-bs-toggle="modal"
+                    data-bs-target="#authModal" onclick="showAuthForm('login')">
+                    Login
+                </button>
+
+                <button type="button" class="btn btn-light btn-main" data-bs-toggle="modal" data-bs-target="#authModal"
+                    onclick="showAuthForm('signup')">
+                    Sign Up
+                </button>
+
+            </div>
+
+        </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero / Welcome Page -->
+    <main>
+
+        <section class="hero">
+            <div class="container-fluid scroll-reveal">
+
+                <div class="row align-items-center g-5">
+
+                    <!-- Text -->
+                    <div class="col-lg-6">
+
+                        <h1 class="hero-title mb-4">
+                            Manage your stay.
+                            <span>Simply.</span>
+                        </h1>
+
+                        <p class="hero-text mb-4">
+                            CondoManage makes it easier to manage reservations,
+                            rooms, guests, payments, and property operations
+                            in one convenient platform.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="button" class="btn btn-light btn-main" data-bs-toggle="modal"
+                                data-bs-target="#authModal">
+                                Get Started
+                            </button>
+
+                            <a href="#about" class="btn btn-outline-light btn-main">
+                                Learn More
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Visual -->
+                    <div class="col-lg-6">
+
+                        <div class="hero-card">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+                                alt="Modern hotel interior">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+     ROOMS SECTION
+========================= -->
+
+        <section id="rooms" class="py-5">
+
+            <div class="container-fluid py-5 scroll-reveal">
+
+                <!-- Section Header -->
+
+                <div class="text-center mb-5">
+
+                    <h2 class="display-5 text-light fw-bold mt-2">
+                        Find Your Perfect Stay
+                    </h2>
+
+                    <p class="text-light mx-auto fs-5" style="max-width: 650px">
+
+                        Explore our comfortable rooms and suites,
+                        designed to make your stay convenient and relaxing.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Room Showcase -->
+
+                <div class="row align-items-center g-5">
+
+
+                    <!-- Image -->
+
+                    <div class="col-lg-7">
+
+                        <div class="room-showcase">
+
+                            <img id="roomImage"
+                                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80"
+                                alt="Deluxe Room" class="room-slideshow-image">
+
+                            <!-- Image Overlay -->
+
+                            <div class="room-image-overlay bg-light">
+
+                                <span id="roomCounter" class="text-dark">
+                                    01 / 04
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Room Information -->
+
+                    <div class="col-lg-5">
+
+                        <div class="room-information">
+
+
+                            <h3 id="roomName" class="fw-bold display-6 mb-3">
+
+                                Deluxe Room
+
+                            </h3>
+
+
+                            <p id="roomDescription" class="text-light">
+
+                                A comfortable and spacious room designed
+                                for guests looking for a relaxing stay
+                                with modern amenities.
+
+                            </p>
+
+
+                            <!-- Amenities -->
+
+                            <div class="d-flex flex-wrap gap-2 my-4">
+
+                                <span class="badge text-bg-light border p-2">
+                                    Free Wi-Fi
+                                </span>
+
+                                <span class="badge text-bg-light border p-2">
+                                    Air Conditioning
+                                </span>
+
+                                <span class="badge text-bg-light border p-2">
+                                    Smart TV
+                                </span>
+
+                                <span class="badge text-bg-light border p-2">
+                                    Private Bathroom
+                                </span>
+
+                            </div>
+
+
+                            <!-- Price -->
+
+                            <div class="mb-4">
+
+                                <small class="text-light fs-6">
+                                    Starting from
+                                </small>
+
+                                <div>
+
+                                    <span id="roomPrice" class="fw-bold fs-3">
+
+                                        ₱3,500
+
+                                    </span>
+
+                                    <span class="text-light fs-5">
+                                        / night
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button class="btn btn-outline-light btn-main" data-bs-toggle="modal"
+                                data-bs-target="#roomTypesModal">
+
+                                View Rooms
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- About -->
+        <section id="about" class="py-5">
+
+            <div class="container-fluid py-5">
+
+                <div class="row justify-content-center text-center">
+
+                    <div class="col-lg-7">
+
+                        <span class="text-light fw-semibold">
+                            ABOUT CONDOMANAGE
+                        </span>
+
+                        <h2 class="fw-bold text-light mt-2 mb-3">
+                            Everything you need in one place.
+                        </h2>
+
+                        <p class="text-light fs-5">
+                            CondoManage provides a centralized platform for
+                            managing hotel and condominium operations while
+                            giving guests a simple and convenient experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    <footer>
+        <div class="container-fluid py-4 scroll-reveal">
+            <div class="row align-items-center">
+
+                <div class="col-md-6 text-center text-md-start">
+                    <span class="fw-bold text-light">CondoManage</span>
+                    <small class="text-light ms-2">
+                        Modern property management made simple.
+                    </small>
+                </div>
+
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <a href="#" class="text-decoration-none text-light me-3">
+                        Privacy
+                    </a>
+
+                    <a href="#" class="text-decoration-none text-light me-3">
+                        Terms
+                    </a>
+
+                    <a href="#about" class="text-decoration-none text-light">
+                        About
+                    </a>
+                </div>
+
+            </div>
+
+            <hr class="my-3 text-light">
+
+            <div class="text-center">
+                <small class="text-light">
+                    © 2026 CondoManage. All rights reserved.
+                </small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+
+                <!-- Modal Header -->
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">Welcome to CondoManage</h4>
+                        <p class="text-secondary mb-0">
+                            Access your account or create a new one.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body px-4 pb-4">
+
+                    <!-- Login / Signup Dropdown -->
+                    <div class="dropdown mb-4">
+
+                        <button
+                            class="btn btn-light border w-100 text-start d-flex justify-content-between align-items-center"
+                            type="button" data-bs-toggle="dropdown">
+                            <span id="authSelection">Login</span>
+                            <span>⌄</span>
+                        </button>
+
+                        <ul class="dropdown-menu w-100 shadow-sm border-0">
+
+                            <li>
+                                <button class="dropdown-item py-2" onclick="showAuthForm('login')">
+                                    Login
+                                </button>
+                            </li>
+
+                            <li>
+                                <button class="dropdown-item py-2" onclick="showAuthForm('signup')">
+                                    Sign Up
+                                </button>
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- Login Form -->
+                    <div id="loginForm" class="auth-form">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Email
+                            </label>
+
+                            <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <input type="password" class="form-control form-control-lg"
+                                placeholder="Enter your password">
+                        </div>
+
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+
+                            <a href="#" class="text-decoration-none small">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+
+                        <a href="dashboarduser.html"><button class="btn btn-dark btn-lg w-100 mb-3">
+                                Login
+                            </button></a>
+
+                        <!-- Divider -->
+                        <div class="d-flex align-items-center my-3">
+                            <hr class="flex-grow-1">
+                            <span class="text-secondary small px-3">OR</span>
+                            <hr class="flex-grow-1">
+                        </div>
+
+                        <!-- Google Signup -->
+                        <button type="button"
+                            class="btn btn-outline-secondary btn-lg w-100 mb-3 d-flex align-items-center justify-content-center gap-2">
+
+                            <span class="fw-bold">G</span>
+                            Continue with Google (Auth0 integration)
+                        </button>
+
+                        <p class="text-center text-secondary small mb-0">
+                            By continuing, you agree to our
+                            <a href="#" class="text-decoration-none">Terms</a>
+                            and
+                            <a href="#" class="text-decoration-none">Privacy Policy</a>.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Sign Up Form -->
+                    <div id="signupForm" class="auth-form d-none">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    First Name
+                                </label>
+
+                                <input type="text" class="form-control" placeholder="First name">
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Last Name
+                                </label>
+
+                                <input type="text" class="form-control" placeholder="Last name">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mt-3 mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Email
+                            </label>
+
+                            <input type="email" class="form-control" placeholder="Enter your email">
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <input type="password" class="form-control" placeholder="Create a password">
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Confirm Password
+                            </label>
+
+                            <input type="password" class="form-control" placeholder="Confirm your password">
+
+                        </div>
+
+
+                        <a href="dashboarduser.html"><button class="btn btn-dark btn-lg w-100 mb-3">
+                                Create Account
+                            </button></a>
+
+                        <!-- Divider -->
+                        <div class="d-flex align-items-center my-3">
+                            <hr class="flex-grow-1">
+                            <span class="text-secondary small px-3">OR</span>
+                            <hr class="flex-grow-1">
+                        </div>
+
+                        <!-- Google Signup -->
+                        <button type="button"
+                            class="btn btn-outline-secondary btn-lg w-100 mb-3 d-flex align-items-center justify-content-center gap-2">
+
+                            <span class="fw-bold">G</span>
+                            Continue with Google (Auth0 integration)
+                        </button>
+
+                        <p class="text-center text-secondary small mb-0">
+                            By creating an account, you agree to our
+                            <a href="#" class="text-decoration-none">Terms</a>
+                            and
+                            <a href="#" class="text-decoration-none">Privacy Policy</a>.
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Types Modal -->
+    <div class="modal fade" id="roomTypesModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content border-0 rounded-4 shadow">
+
+                <!-- Header -->
+                <div class="modal-header border-0 px-4 pt-4">
+
+                    <div>
+                        <h4 class="fw-bold mb-1">
+                            Available Room Types
+                        </h4>
+
+                        <p class="text-secondary mb-0">
+                            Explore the different rooms available at CondoManage.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <!-- Body -->
+                <div class="modal-body px-4 pb-4">
+
+                    <div class="row g-4">
+
+
+                        <!-- Standard Room -->
+                        <div class="col-md-6">
+
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
+                                    class="card-img-top" style="height: 180px; object-fit: cover;" alt="Standard Room">
+
+                                <div class="card-body p-4">
+
+                                    <span class="badge bg-light text-dark border mb-2">
+                                        Standard
+                                    </span>
+
+                                    <h5 class="fw-bold">
+                                        Standard Room
+                                    </h5>
+
+                                    <p class="text-secondary small">
+                                        A comfortable room suitable for guests
+                                        looking for a simple and convenient stay.
+                                    </p>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <span class="fw-bold">
+                                            ₱2,500
+                                            <small class="text-light fw-normal">
+                                                / night
+                                            </small>
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Deluxe Room -->
+                        <div class="col-md-6">
+
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80"
+                                    class="card-img-top" style="height: 180px; object-fit: cover;" alt="Deluxe Room">
+
+                                <div class="card-body p-4">
+
+                                    <span class="badge bg-dark mb-2">
+                                        Popular
+                                    </span>
+
+                                    <h5 class="fw-bold">
+                                        Deluxe Room
+                                    </h5>
+
+                                    <p class="text-secondary small">
+                                        A spacious and comfortable room with
+                                        upgraded amenities for a relaxing stay.
+                                    </p>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <span class="fw-bold">
+                                            ₱3,500
+                                            <small class="text-light fw-normal">
+                                                / night
+                                            </small>
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Family Suite -->
+                        <div class="col-md-6">
+
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80"
+                                    class="card-img-top" style="height: 180px; object-fit: cover;" alt="Family Suite">
+
+                                <div class="card-body p-4">
+
+                                    <span class="badge bg-light text-dark border mb-2">
+                                        Family
+                                    </span>
+
+                                    <h5 class="fw-bold">
+                                        Family Suite
+                                    </h5>
+
+                                    <p class="text-secondary small">
+                                        A larger room designed for families and
+                                        groups who need additional space.
+                                    </p>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <span class="fw-bold">
+                                            ₱6,000
+                                            <small class="text-light fw-normal">
+                                                / night
+                                            </small>
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Executive Suite -->
+                        <div class="col-md-6">
+
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80"
+                                    class="card-img-top" style="height: 180px; object-fit: cover;"
+                                    alt="Executive Suite">
+
+                                <div class="card-body p-4">
+
+                                    <span class="badge bg-light text-dark border mb-2">
+                                        Premium
+                                    </span>
+
+                                    <h5 class="fw-bold">
+                                        Executive Suite
+                                    </h5>
+
+                                    <p class="text-secondary small">
+                                        A premium suite with additional living
+                                        space and upgraded room amenities.
+                                    </p>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <span class="fw-bold">
+                                            ₱5,500
+                                            <small class="text-light fw-normal">
+                                                / night
+                                            </small>
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/slideshow.js"></script>
+</body>
+
+</html>
