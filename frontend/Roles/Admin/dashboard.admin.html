@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CondoManage Admin Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/admin.dashboard.style.css" />
+</head>
+
+<body>
+  <nav class="mobile-navbar">
+    <span class="fw-bold fs-5"> CondoManage </span>
+
+    <button class="btn btn-outline-dark" type="button" onclick="toggleSidebar()">
+      ☰
+    </button>
+  </nav>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">CondoManage</div>
+
+    <div class="sidebar-nav">
+      <ul class="nav flex-column">
+        <li>
+          <a href="#dashboard" class="nav-link active" data-page="dashboard">
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="#residents" class="nav-link" data-page="residents">
+            Residents / Members
+          </a>
+        </li>
+
+        <li>
+          <a href="#units" class="nav-link" data-page="units">
+            Rooms / Units
+          </a>
+        </li>
+
+        <li>
+          <a href="#bookings" class="nav-link" data-page="bookings">
+            Bookings / Reservations
+          </a>
+        </li>
+
+        <li>
+          <a href="#inventory" class="nav-link" data-page="inventory">
+            Inventory
+          </a>
+        </li>
+
+        <li>
+          <a href="#staff" class="nav-link" data-page="staff">
+            Staff Management
+          </a>
+        </li>
+
+        <li>
+          <a href="#transactions" class="nav-link" data-page="transactions">
+            Transactions
+          </a>
+        </li>
+
+        <li>
+          <a href="#audit" class="nav-link" data-page="audit"> Audit Log </a>
+        </li>
+
+        <li>
+          <a href="#reports" class="nav-link" data-page="reports">
+            Reports
+          </a>
+        </li>
+
+        <li>
+          <a href="#settings" class="nav-link" data-page="settings">
+            Settings
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="user-profile">
+      <div class="d-flex align-items-center">
+        <div class="avatar">A</div>
+
+        <div class="flex-grow-1 ms-2">
+          <div class="fw-semibold">Admin</div>
+
+          <small class="text-secondary"> Administrator </small>
+        </div>
+
+        <button class="btn btn-sm btn-light profile-menu-btn" id="profileMenuButton">
+          ⋮
+        </button>
+      </div>
+
+      <div class="profile-menu-bubble" id="profileMenuBubble">
+        <button id="profileSettings">Account Settings</button>
+
+        <button id="logout">Log Out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4 page-header">
+      <div>
+        <p class="text-secondary mb-1" id="greeting">Welcome back,</p>
+
+        <h1 class="welcome-text mb-0" id="pageTitle">Admin</h1>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-dark px-4 py-2" id="notificationButton">
+          Notifications
+
+          <span class="badge text-bg-dark" id="notificationCount"> 3 </span>
+        </button>
+
+        <button class="btn btn-dark px-4 py-2" id="headerAction">
+          + Create Booking
+        </button>
+      </div>
+    </div>
+
+    <div id="app"></div>
+  </main>
+
+  <div class="modal fade" id="actionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Action</h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" id="modalBody"></div>
+
+        <div class="modal-footer" id="modalFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast">
+      <div class="toast-body" id="toastText"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="../../js/admin.dashboard.script.js"></script>
+</body>
+
+</html>

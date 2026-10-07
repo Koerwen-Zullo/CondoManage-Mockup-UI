@@ -40,5 +40,29 @@ profileMenuButton.addEventListener("click", () => {
 
 function logout() {
   document.getElementById("logout");
-  window.location.href = "welcomepage.html";
+  window.location.replace("/index.html");
+}
+
+function enterDashboardBaseOnRole(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+
+  if (email.value === "" || password.value === "") {
+    alert("Please enter your email and password.");
+    return;
+  }
+
+  if (email.value === "user@gmail.com" && password.value === "user123") {
+    window.location.href = "frontend/Roles/Guests/dashboard.user.html";
+  }
+
+  if (email.value === "admin@gmail.com" && password.value === "admin123") {
+    window.location.href = "frontend/Roles/Admin/dashboard.admin.html";
+  }
+
+  if (email.value === "staff@gmail.com" && password.value === "staff123") {
+    window.location.href = "frontend/Roles/Staff/dashboard.staff.html";
+  }
 }

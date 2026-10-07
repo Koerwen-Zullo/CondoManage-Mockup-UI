@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CondoManage · Staff Portal</title>
+  <link rel="stylesheet" href="../../css/staff.dashboard.style.css" />
+</head>
+
+<body>
+  <!-- STAFF PORTAL (shown after login) -->
+  <div id="app" class="hidden">
+    <aside>
+      <div class="brand">CondoManage</div>
+      <nav id="nav"></nav>
+      <div class="me">
+        <div class="av" id="av"></div>
+        <div class="grow">
+          <b id="meName"></b>
+          <span id="meRole"></span>
+        </div>
+        <button id="kb" aria-label="Account menu">&#8942;</button>
+        <div id="menu" class="hidden"><button id="out">Sign out</button></div>
+      </div>
+    </aside>
+
+    <main id="view"></main>
+  </div>
+  <!-- Message popup used by app.js -->
+  <div id="toast" class="off"></div>
+
+  <script src="../../js/staff.dashboard.script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</html>
